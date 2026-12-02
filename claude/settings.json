@@ -3,6 +3,11 @@
     "ENABLE_LSP_TOOL": "1",
     "CLAUDE_AFK_TIMEOUT_MS": "86400000"
   },
+  "awaySummaryEnabled": false,
+  "autoUpdatesChannel": "stable",
+  "tui": "default",
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark-ansi",
   "statusLine": {
     "type": "command",
     "command": "bash ~/dotfiles/claude/statusline.sh"
@@ -23,9 +28,16 @@
     "enabled": true,
     "allowUnsandboxedCommands": false
   },
-  "awaySummaryEnabled": false,
-  "autoUpdatesChannel": "stable",
-  "tui": "fullscreen",
-  "skipWorkflowUsageWarning": true,
-  "theme": "dark-ansi"
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "deny": [
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git merge:*)",
+      "Bash(git rebase:*)",
+      "Bash(git reset:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr merge:*)"
+    ]
+  }
 }
