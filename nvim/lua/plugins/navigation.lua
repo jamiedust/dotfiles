@@ -76,6 +76,14 @@ return {
           Snacks.explorer.reveal()
         end,
         desc = "Reveal current file in explorer"
+      },
+      {
+        -- grug-far loads when this requires it
+        "<Leader>q",
+        function()
+          require("grug-far").toggle_instance({ instanceName = "far", staticTitle = "Find and Replace" })
+        end,
+        desc = "Toggle find and replace"
       }
     },
     opts = {
@@ -114,15 +122,6 @@ return {
   {
     "MagicDuck/grug-far.nvim",
     cmd = "GrugFar",
-    keys = {
-      {
-        "<Leader>q",
-        function()
-          require("grug-far").toggle_instance({ instanceName = "far", staticTitle = "Find and Replace" })
-        end,
-        desc = "Toggle find and replace"
-      }
-    },
     opts = {}
   }
 }

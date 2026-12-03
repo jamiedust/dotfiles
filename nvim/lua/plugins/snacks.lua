@@ -32,6 +32,19 @@ return {
       end,
       mode = { 'n', 't' },
       desc = 'Previous reference'
+    },
+    {
+      -- nvim-spider loads when these require it
+      'e',
+      "<cmd>lua require('spider').motion('w')<CR>",
+      mode = { 'n', 'x', 'o' },
+      desc = 'Next subword'
+    },
+    {
+      'E',
+      "<cmd>lua require('spider').motion('b')<CR>",
+      mode = { 'n', 'x', 'o' },
+      desc = 'Previous subword'
     }
   },
   opts = {

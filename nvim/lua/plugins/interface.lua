@@ -65,8 +65,7 @@ return {
     }
   },
   {
-    -- Help remember keybinds
-    -- TODO: use which-key to manage keybinds
+    -- Help remember keybinds (discovery only: reads `desc` from maps defined via snacks)
     'folke/which-key.nvim',
     event = 'VeryLazy',
     opts = {

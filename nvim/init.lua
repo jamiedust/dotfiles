@@ -101,8 +101,8 @@ require('vim._core.ui2').enable({
   }
 })
 
--- key maps
--- TODO: look into https://github.com/folke/snacks.nvim/blob/main/docs/keymap.md
+-- key maps live in the snacks spec `keys` (lua/plugins/snacks.lua, lua/plugins/navigation.lua),
+-- or use Snacks.keymap.set where they depend on a filetype, LSP capability or plugin config
 
 --
 -- Init Lazy.nvim package manager

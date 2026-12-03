@@ -13,12 +13,15 @@ return {
     version = '^4.0.0'
   },
   {
-    -- Highlight jumpable characters
-    -- TODO: look at replacing with https://github.com/folke/snacks.nvim/blob/main/docs/scope.md
-    'unblevable/quick-scope',
-     init = function()
-      vim.g.qs_highlight_on_keys = { 'f', 'F', 't', 'T' }
-    end
+    -- Highlight and repeat f / t / F / T jumps
+    'folke/flash.nvim',
+    event = 'VeryLazy',
+    opts = {
+      modes = {
+        search = { enabled = false },
+        char = { enabled = true }
+      }
+    }
   },
   {
     -- Highlight matching % boundary
@@ -30,13 +33,9 @@ return {
   },
   {
     -- Adds camel and snake case aware motions
-    -- TODO: look at replacing with treesitter text-objects
-    'bkad/CamelCaseMotion',
-    config = function()
-      vim.api.nvim_set_keymap('', 'e', '<Plug>CamelCaseMotion_w', { silent = true })
-      vim.api.nvim_del_keymap('s', 'e')
-      vim.api.nvim_set_keymap('', 'E', '<Plug>CamelCaseMotion_b', { silent = true })
-      vim.api.nvim_del_keymap('s', 'E')
-    end
+    -- Loads when the `e` / `E` maps in lua/plugins/snacks.lua require it
+    'chrisgrieser/nvim-spider',
+    lazy = true,
+    opts = {}
   }
 }

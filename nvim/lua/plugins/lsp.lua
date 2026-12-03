@@ -58,24 +58,24 @@ return {
 
       local default_capabilities = require("cmp_nvim_lsp").default_capabilities(vim.lsp.protocol.make_client_capabilities())
 
-      local default_on_attach = function(client, buff)
-        vim.api.nvim_buf_set_keymap(buff or 0, "n", "K", ":lua vim.lsp.buf.hover()<CR>", { silent = true })
-        -- vim.api.nvim_buf_set_keymap(buff or 0, "n", "<Leader>a", ":lua vim.diagnostic.open_float()<CR>", { silent = true })
-      end
+      Snacks.keymap.set("n", "K", vim.lsp.buf.hover, {
+        lsp = { method = "textDocument/hover" },
+        desc = "Hover"
+      })
 
-      vim.lsp.config("ts_ls", { capabilities = default_capabilities, on_attach = default_on_attach })
+      vim.lsp.config("ts_ls", { capabilities = default_capabilities })
       vim.lsp.enable("ts_ls")
 
-      vim.lsp.config("eslint", { capabilities = default_capabilities, on_attach = default_on_attach })
+      vim.lsp.config("eslint", { capabilities = default_capabilities })
       vim.lsp.enable("eslint")
 
-      vim.lsp.config("oxlint", { capabilities = default_capabilities, on_attach = default_on_attach })
+      vim.lsp.config("oxlint", { capabilities = default_capabilities })
       vim.lsp.enable("oxlint")
 
-      vim.lsp.config("pyright", { capabilities = default_capabilities, on_attach = default_on_attach })
+      vim.lsp.config("pyright", { capabilities = default_capabilities })
       vim.lsp.enable("pyright")
 
-      vim.lsp.config("gopls", { capabilities = default_capabilities, on_attach = default_on_attach })
+      vim.lsp.config("gopls", { capabilities = default_capabilities })
       vim.lsp.enable("gopls")
     end
   }
