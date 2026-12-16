@@ -28,6 +28,7 @@ plugins=(
 export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:/usr/local/sbin:$PATH
 export PATH=/opt/homebrew/opt/postgresql@18/bin:$PATH
 export PATH=$HOME/go/bin:$PATH
+export PATH=$HOME/Library/pnpm:$PATH
 
 #
 # Tools
