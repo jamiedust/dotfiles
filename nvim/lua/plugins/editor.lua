@@ -13,15 +13,11 @@ return {
     version = '^4.0.0'
   },
   {
-    -- Highlight and repeat f / t / F / T jumps
-    'folke/flash.nvim',
-    event = 'VeryLazy',
-    opts = {
-      modes = {
-        search = { enabled = false },
-        char = { enabled = true }
-      }
-    }
+    -- Highlight jumpable characters after pressing f / t / F / T
+    'unblevable/quick-scope',
+    init = function()
+      vim.g.qs_highlight_on_keys = { 'f', 'F', 't', 'T' }
+    end
   },
   {
     -- Highlight matching % boundary

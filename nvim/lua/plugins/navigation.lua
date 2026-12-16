@@ -87,7 +87,11 @@ return {
       }
     },
     opts = {
+      -- Opens the explorer when nvim is started on a directory (netrw is disabled in init.lua)
+      explorer = { replace_netrw = true },
       picker = {
+        -- Code actions and other select prompts use the snacks picker
+        ui_select = true,
         sources = {
           files = {
             hidden = true,
@@ -110,7 +114,7 @@ return {
             jump = { close = true },
             hidden = true,
             ignored = true,
-            exclude = { ".git" },
+            exclude = { "node_modules", ".git" },
             diagnostics = false,
             watch = true,
             git_status = true
