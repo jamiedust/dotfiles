@@ -1,82 +1,100 @@
-return {
-  {
-    "neovim/nvim-lspconfig",
-    event = { "BufReadPre", "BufNewFile" },
-    dependencies = {
-      {
-        "hrsh7th/nvim-cmp",
-        opts = function()
-          local cmp = require("cmp")
-          return {
-            sources = {
-              { name = "nvim_lsp" },
-              { name = 'vsnip' }
-            },
-            snippet = {
-              expand = function(args)
-                vim.fn["vsnip#anonymous"](args.body)
-              end,
-            },
-            mapping = {
-              ["<Up>"] = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Select }),
-              ["<Down>"] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Select }),
-              ["<Tab>"] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Select }),
-              ["<Enter>"] = cmp.mapping.confirm({ behavior = cmp.ConfirmBehavior.Replace, select = true }),
-              ["<Esc>"] = cmp.mapping.close()
-            }
-          }
-        end
-      },
-      "hrsh7th/cmp-vsnip",
-      "hrsh7th/vim-vsnip",
-      "hrsh7th/cmp-nvim-lsp"
+--
+-- LSP servers and completion
+--
+
+-- Completion
+
+local cmp = require('cmp')
+
+cmp.setup({
+  sources = {
+    { name = 'nvim_lsp' },
+    { name = 'vsnip' },
+  },
+  snippet = {
+    expand = function(args)
+      vim.fn['vsnip#anonymous'](args.body)
+    end,
+  },
+  mapping = {
+    ['<Up>'] = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Select }),
+    ['<Down>'] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Select }),
+    ['<Tab>'] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Select }),
+    ['<Enter>'] = cmp.mapping.confirm({ behavior = cmp.ConfirmBehavior.Replace, select = true }),
+    ['<Esc>'] = cmp.mapping.close(),
+  },
+})
+
+-- Diagnostics
+
+local signs = { Error = ' ', Warn = ' ', Hint = '', Info = ' ' }
+
+for type, icon in pairs(signs) do
+  local hl = 'DiagnosticSign' .. type
+  vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = hl })
+end
+
+vim.diagnostic.config({
+  underline = true,
+  signs = true,
+  update_in_insert = false,
+  virtual_text = false,
+  severity_sort = true,
+})
+
+vim.o.updatetime = 750
+
+vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
+  callback = function()
+    vim.diagnostic.open_float({ focusable = false })
+  end,
+})
+
+-- Key maps
+
+Snacks.keymap.set('n', 'K', vim.lsp.buf.hover, {
+  lsp = { method = 'textDocument/hover' },
+  desc = 'Hover',
+})
+
+-- Servers (configs come from nvim-lspconfig)
+
+local default_capabilities = require('cmp_nvim_lsp').default_capabilities(vim.lsp.protocol.make_client_capabilities())
+
+for _, server in ipairs({ 'ts_ls', 'eslint', 'oxlint', 'pyright', 'gopls', 'lua_ls' }) do
+  vim.lsp.config(server, { capabilities = default_capabilities })
+  vim.lsp.enable(server)
+end
+
+-- lua_ls: completion and diagnostics only, stylua does the formatting
+local config_dir = vim.uv.fs_realpath(vim.fn.stdpath('config'))
+
+vim.lsp.config('lua_ls', {
+  settings = {
+    Lua = {
+      format = { enable = false },
     },
-    opts = {
-      diagnostics = {
-        underline = true,
-        signs = true,
-        update_in_insert = false,
-        virtual_text = false,
-        severity_sort = true
-      },
-      signs = { Error = " ", Warn = " ", Hint = "", Info = " " }
-    },
-    config = function(_, opts)
-      for type, icon in pairs(opts.signs) do
-        local hl = "DiagnosticSign" .. type
-        vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = hl })
-      end
-
-      vim.diagnostic.config(opts.diagnostics)
-      vim.o.updatetime = 750
-
-      vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
-        callback = function()
-          vim.diagnostic.open_float({ focusable=false })
-        end
-      })
-
-      local default_capabilities = require("cmp_nvim_lsp").default_capabilities(vim.lsp.protocol.make_client_capabilities())
-
-      Snacks.keymap.set("n", "K", vim.lsp.buf.hover, {
-        lsp = { method = "textDocument/hover" },
-        desc = "Hover"
-      })
-
-      vim.lsp.config("ts_ls", { capabilities = default_capabilities })
-      vim.lsp.enable("ts_ls")
-
-      vim.lsp.config("eslint", { capabilities = default_capabilities })
-      vim.lsp.enable("eslint")
-
-      vim.lsp.config("oxlint", { capabilities = default_capabilities })
-      vim.lsp.enable("oxlint")
-
-      vim.lsp.config("pyright", { capabilities = default_capabilities })
-      vim.lsp.enable("pyright")
-
-      vim.lsp.config("gopls", { capabilities = default_capabilities })
-      vim.lsp.enable("gopls")
+  },
+  -- When editing this config, make the server aware of Neovim's runtime and the Snacks global
+  on_init = function(client)
+    local root = client.workspace_folders and client.workspace_folders[1].name
+    if not root or vim.uv.fs_realpath(root) ~= config_dir then
+      return
     end
-  }
-}
+
+    client.config.settings.Lua = vim.tbl_deep_extend('force', client.config.settings.Lua, {
+      runtime = {
+        version = 'LuaJIT',
+        path = { 'lua/?.lua', 'lua/?/init.lua' },
+      },
+      workspace = {
+        checkThirdParty = false,
+        library = {
+          vim.env.VIMRUNTIME,
+          vim.api.nvim_get_runtime_file('lua/snacks', false)[1],
+          vim.api.nvim_get_runtime_file('lua/lspconfig', false)[1],
+        },
+      },
+    })
+  end,
+})
