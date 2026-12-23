@@ -3,11 +3,18 @@
     "ENABLE_LSP_TOOL": "1",
     "CLAUDE_AFK_TIMEOUT_MS": "86400000"
   },
-  "awaySummaryEnabled": false,
-  "autoUpdatesChannel": "stable",
-  "tui": "default",
-  "skipWorkflowUsageWarning": true,
-  "theme": "dark-ansi",
+  "permissions": {
+    "deny": [
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git merge:*)",
+      "Bash(git rebase:*)",
+      "Bash(git reset:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr merge:*)"
+    ],
+    "defaultMode": "acceptEdits"
+  },
   "bashEditDiffEnabled": true,
   "statusLine": {
     "type": "command",
@@ -15,7 +22,8 @@
   },
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
-    "worktrunk@worktrunk": true
+    "worktrunk@worktrunk": true,
+    "lua-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "worktrunk": {
@@ -29,16 +37,9 @@
     "enabled": true,
     "allowUnsandboxedCommands": false
   },
-  "permissions": {
-    "defaultMode": "acceptEdits",
-    "deny": [
-      "Bash(git commit:*)",
-      "Bash(git push:*)",
-      "Bash(git merge:*)",
-      "Bash(git rebase:*)",
-      "Bash(git reset:*)",
-      "Bash(gh pr create:*)",
-      "Bash(gh pr merge:*)"
-    ]
-  }
+  "awaySummaryEnabled": false,
+  "autoUpdatesChannel": "stable",
+  "tui": "default",
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark-ansi"
 }
